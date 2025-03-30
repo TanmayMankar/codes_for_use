@@ -1,26 +1,25 @@
-class Solution {
-public:
-    vector<pair<int,int>> merge(vector<vector<int>>& intervals) {
-        int n = intervals.size();
 
-        sort(intervals.begin(),intervals.end());
+vector<pair<int,int>> merge(vector<vector<int>>& intervals) {
+    int n = intervals.size();
 
-        vector<pair<int,int>> ans;
+    sort(intervals.begin(),intervals.end());
 
-        int l = 0,r = 1;
-        vector<int> range(2);
+    vector<pair<int,int>> ans;
 
-        while(l < n){
-            range[0] = intervals[l][0];
-            range[1] = intervals[l][1];
-            while(r < n && range[1] > intervals[r][0]){
-                range[1] = max(intervals[r][1],range[1]);
-                r++;
-            }
+    int l = 0,r = 1;
+    vector<int> range(2);
 
-            ans.push_back({range[0],range[1]});
-            l = r;
+    while(l < n){
+        range[0] = intervals[l][0];
+        range[1] = intervals[l][1];
+        while(r < n && range[1] > intervals[r][0]){
+            range[1] = max(intervals[r][1],range[1]);
             r++;
         }
-        return ans;
+
+        ans.push_back({range[0],range[1]});
+        l = r;
+        r++;
     }
+    return ans;
+}
